@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Budgie } from './components/Budgie'
 import { ChecklistScreen } from './components/ChecklistScreen'
 import { SettingsScreen } from './components/SettingsScreen'
 import { useAppState } from './hooks/useAppState'
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
+        <Budgie className="app-mascot" />
         <h1 className="app-title">窓閉めチェック</h1>
         <button
           type="button"

@@ -1,6 +1,7 @@
 import { countChecked, itemsInGroup, sortedGroups } from '../lib/actions'
 import { getNextReset, isChecked } from '../lib/cycle'
 import type { AppState, Item } from '../lib/types'
+import { Budgie } from './Budgie'
 
 type Props = {
   state: AppState
@@ -25,9 +26,12 @@ export function ChecklistScreen({
     <div className="screen">
       <section className={`summary ${allDone ? 'summary--done' : ''}`}>
         {total.total === 0 ? (
-          <p className="summary-empty">
-            まだ項目がありません。設定から窓を追加してください。
-          </p>
+          <>
+            <Budgie className="summary-mascot" />
+            <p className="summary-empty">
+              まだ項目がありません。設定から窓を追加してください。
+            </p>
+          </>
         ) : (
           <>
             <p className="summary-count">
