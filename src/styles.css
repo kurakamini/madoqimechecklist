@@ -1,0 +1,403 @@
+:root {
+  --bg: #12161d;
+  --surface: #1b212b;
+  --surface-raised: #232b37;
+  --border: #2f3846;
+  --text: #e8edf5;
+  --text-dim: #9aa6b8;
+  --accent: #4ade80;
+  --accent-dim: #1f6f43;
+  --danger: #f87171;
+
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 1rem env(safe-area-inset-bottom, 1rem);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tab-btn {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.notice {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.screen {
+  padding: 1rem 0 3rem;
+}
+
+/* ---- 進捗サマリ ---- */
+
+.summary {
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.summary--done {
+  border-color: var(--accent-dim);
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.14), var(--surface));
+}
+
+.summary-count {
+  margin: 0;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+.summary-count strong {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.summary--done .summary-count strong {
+  color: var(--accent);
+}
+
+.summary-slash {
+  margin: 0 0.35rem;
+}
+
+.summary-label {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.summary--done .summary-label {
+  color: var(--accent);
+}
+
+.summary-empty {
+  margin: 0;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.summary-bar {
+  margin-top: 0.9rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.summary-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.18s ease-out;
+}
+
+/* ---- 部屋 ---- */
+
+.group {
+  margin-bottom: 1.5rem;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.group-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.group-count {
+  flex: 1;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+.group-count--done {
+  color: var(--accent);
+}
+
+.group-bulk {
+  min-height: 2rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.group-empty {
+  margin: 0 0 0 0.25rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* ---- 項目 ---- */
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.item--checked {
+  border-color: var(--accent-dim);
+  background: rgba(74, 222, 128, 0.09);
+}
+
+.item-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0.45rem;
+  color: var(--bg);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.item--checked .item-box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.item-label {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.item--checked .item-label {
+  color: var(--text-dim);
+}
+
+.next-reset {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* ---- 設定 ---- */
+
+.card {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.card-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.item-editor {
+  padding-left: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-left: 2px solid var(--border);
+}
+
+.item-editor-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.push-right {
+  margin-left: auto;
+}
+
+.text-input,
+.time-input,
+.group-select {
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface-raised);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-input--inline {
+  background: transparent;
+  border-color: transparent;
+}
+
+.text-input--inline:focus {
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+
+.time-input {
+  width: 100%;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.group-select {
+  min-height: 2.5rem;
+  max-width: 9rem;
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.icon-btn {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.icon-btn--danger {
+  color: var(--danger);
+}
+
+.btn {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.add-form {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.btn--add {
+  flex: none;
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
